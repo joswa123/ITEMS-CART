@@ -1,0 +1,398 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.container {
+    width: 95%;
+    max-width: 400px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    max-height: 95vh; /* Prevent container from exceeding viewport */
+}
+
+/* Header Styles */
+.main-header {
+    text-align: center;
+    padding: 15px 0;
+    background: #FF6B82;
+    color: white;
+}
+
+.main-header h1 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* Pricing Container */
+.pricing-container {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 65vh; /* Control height to prevent scrolling */
+    overflow-y: auto; /* Allow scrolling only inside this container if absolutely needed */
+}
+
+/* Hide scrollbar for pricing container */
+.pricing-container::-webkit-scrollbar {
+    width: 0;
+    display: none;
+}
+
+.pricing-container {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+/* Pricing Box Styles */
+.pricing-box {
+    border: 1.5px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    background: white;
+    margin-bottom: 8px;
+}
+
+.pricing-box.active {
+    border-color: #FF6B82;
+    box-shadow: 0 3px 8px rgba(255, 107, 130, 0.1);
+}
+
+/* Box Header */
+.box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    cursor: pointer;
+    background: #fafafa;
+    min-height: 60px;
+}
+
+.box-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.unit-checkbox {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    cursor: pointer;
+    accent-color: #FF6B82;
+}
+
+.unit-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.unit-number {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.discount-badge {
+    background-color: #FF6B82;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 0.65rem;
+    font-weight: bold;
+    display: inline-block;
+    width: fit-content;
+}
+
+.popular-badge {
+    background-color: #4CAF50;
+    color: white;
+    padding: 1px 5px;
+    border-radius: 8px;
+    font-size: 0.55rem;
+    font-weight: bold;
+    display: inline-block;
+    width: fit-content;
+    margin-top: 2px;
+}
+
+.standard-price-label {
+    font-size: 0.65rem;
+    color: #666;
+}
+
+/* Price Section */
+.price-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    margin-left: 5px;
+}
+
+.original-price {
+    font-size: 0.75rem;
+    text-decoration: line-through;
+    color: #999;
+}
+
+.current-price {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Box Content */
+.box-content {
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.box-content.expanded {
+    padding: 12px;
+    max-height: 160px; /* Fixed height for expanded content */
+}
+
+.selected-summary {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.selected-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.selected-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.item-label {
+    font-weight: bold;
+    color: #333;
+    font-size: 0.75rem;
+    margin-bottom: 4px;
+}
+
+.options {
+    display: flex;
+    gap: 10px;
+}
+
+.option {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.option label {
+    font-size: 0.65rem;
+    color: #666;
+    font-weight: 500;
+}
+
+.option select {
+    padding: 6px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    background-color: white;
+    cursor: pointer;
+    height: 30px;
+}
+
+.option select:focus {
+    outline: none;
+    border-color: #FF6B82;
+}
+
+/* Special message for Box 3 */
+.deal-message {
+    text-align: center;
+    color: #FF6B82;
+    font-weight: bold;
+    font-size: 0.8rem;
+    padding: 10px 0;
+}
+
+/* Order Summary */
+.order-summary {
+    padding: 15px;
+    background: #f9f9f9;
+    border-top: 1px solid #eee;
+}
+
+.delivery-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #4CAF50;
+    font-weight: 500;
+    margin-bottom: 12px;
+    font-size: 0.8rem;
+}
+
+.delivery-info i {
+    font-size: 0.85rem;
+}
+
+.total-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 10px 0;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+
+.total-label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.total-amount {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #FF6B82;
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    padding: 12px 0;
+    background: #FF6B82;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.3s ease;
+}
+
+.add-to-cart-btn:hover {
+    background: #ff5570;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+    color: #999;
+    font-size: 0.65rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        width: 98%;
+        max-width: 380px;
+    }
+    
+    .box-header {
+        padding: 10px;
+        min-height: 55px;
+    }
+    
+    .options {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .box-content.expanded {
+        max-height: 180px; /* Slightly more on smaller screens */
+        padding: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 5px;
+    }
+    
+    .container {
+        width: 100%;
+        max-width: 360px;
+    }
+    
+    .main-header h1 {
+        font-size: 1.1rem;
+    }
+    
+    .unit-number {
+        font-size: 0.85rem;
+    }
+    
+    .current-price {
+        font-size: 0.85rem;
+    }
+    
+    .box-content.expanded {
+        max-height: 200px; /* More height on mobile for better touch */
+    }
+    
+    .pricing-container {
+        max-height: 60vh; /* Adjust for mobile viewport */
+    }
+}
+
+/* Adjust for very small screens */
+@media (max-height: 700px) {
+    .container {
+        max-height: 98vh;
+    }
+    
+    .pricing-container {
+        max-height: 60vh;
+    }
+    
+    .box-content.expanded {
+        max-height: 140px;
+    }
+    
+    .box-header {
+        min-height: 50px;
+        padding: 8px;
+    }
+}
